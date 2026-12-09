@@ -20,9 +20,50 @@ To Implement Diffie Hellman Key Exchange Algorithm
 
 ## Program:
 
+    #include <stdio.h>
+
+    int main()
+    {
+    int p = 23, g = 5;
+    int privateA = 6, privateB = 15;
+    int publicA, publicB;
+    int secretA, secretB;
+
+    publicA = 1;
+    for (int i = 0; i < privateA; i++)
+        publicA = (publicA * g) % p;
+
+    publicB = 1;
+    for (int i = 0; i < privateB; i++)
+        publicB = (publicB * g) % p;
+
+    printf("Public Key of Alice: %d\n", publicA);
+    printf("Public Key of Bob: %d\n", publicB);
+
+    secretA = 1;
+    for (int i = 0; i < privateA; i++)
+        secretA = (secretA * publicB) % p;
+
+    secretB = 1;
+    for (int i = 0; i < privateB; i++)
+        secretB = (secretB * publicA) % p;
+
+    printf("Shared Secret Key of Alice: %d\n", secretA);
+    printf("Shared Secret Key of Bob: %d\n", secretB);
+
+    if (secretA == secretB)
+        printf("Key Exchange Successful!\n");
+    else
+        printf("Key Exchange Failed!\n");
+
+    return 0;
+    }
+
 
 
 ## Output:
+<img width="736" height="546" alt="image" src="https://github.com/user-attachments/assets/e9db3717-f149-406c-b17b-e61353dac42b" />
+<img width="746" height="445" alt="image" src="https://github.com/user-attachments/assets/bf3373f0-a966-4099-a895-5431d2452a6e" />
 
 
 
