@@ -68,5 +68,5 @@ To Implement Diffie Hellman Key Exchange Algorithm
 
 
 ## Result:
-  The program is executed successfully
+  The program is executed successfully.
 
